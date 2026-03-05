@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RK Pahadi Kitchen | Pulayanarkotta, Thiruvananthapuram</title>
+    <meta name="description"
+        content="Authentic North Indian & Pahadi flavors in a warm ambience at RK Pahadi Kitchen, Pulayanarkotta, Thiruvananthapuram, Kerala." />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --black: #0f0f0f;
+            --gold: #d4af37;
+            --orange: #e67e22;
+            --gray: #1a1a1a;
+            --light: #f5f5f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--black);
+            color: #ddd;
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            background-color: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            color: var(--gold);
+            font-size: 1.9rem;
+            font-weight: 1000;
+            font-family: 'Playfair Display', serif;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -6px;
+            left: 0;
+            background: var(--gold);
+            transition: width 0.4s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: white;
+            transition: all 0.3s;
+        }
+
+        @media (max-width:850px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 280px;
+                background: var(--black);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: right 0.5s ease;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 8px);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -7px);
+            }
+        }
+
+        #hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.2s ease;
+            animation: kenburns 16s infinite;
+        }
+
+        .slide:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .slide:nth-child(2) {
+            animation-delay: 4s;
+        }
+
+        .slide:nth-child(3) {
+            animation-delay: 8s;
+        }
+
+        .slide:nth-child(4) {
+            animation-delay: 12s;
+        }
+
+        @keyframes kenburns {
+            0% {
+                transform: scale(1.05) translate(0, 0);
+                opacity: 0;
+            }
+
+            5% {
+                opacity: 1;
+            }
+
+            25% {
+                transform: scale(1.1) translate(-2%, 2%);
+            }
+
+            50% {
+                transform: scale(1.15) translate(2%, -2%);
+            }
+
+            75% {
+                transform: scale(1.1) translate(-1%, 1%);
+            }
+
+            95% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(1.05) translate(0, 0);
+            }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            margin: 10px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid var(--gold);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), #b8972e);
+            color: black;
+            border: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            border: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 50px;
+            border: 2px solid white;
+            border-radius: 30px;
+        }
+
+        .scroll-down::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            animation: scroll 2s infinite;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translate(-50%, 0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(-50%, 25px) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 60px;
+            color: var(--gold);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(6px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s ease;
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .menu-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-grid {
+            column-count: 3;
+            column-gap: 20px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            transition: transform 0.4s;
+            cursor: pointer;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.04);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .feature {
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            transition: all 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.12);
+        }
+
+        .feature i {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        @media (max-width:850px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        footer {
+            background: var(--black);
+            padding: 80px 0 40px;
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-location,
+        .footer-contact {
+            text-align: center;
+        }
+
+        .footer-location h4,
+        .footer-contact h4 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .footer-location p {
+            margin: 8px 0;
+            font-size: 0.95rem;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            padding: 14px 28px;
+            margin: 12px 8px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .contact-btn.call {
+            background: var(--gold);
+            color: black;
+            border: 2px solid var(--gold);
+        }
+
+        .contact-btn.whatsapp {
+            background: #25D366;
+            color: white;
+            border: 2px solid #25D366;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .social a {
+            color: var(--gold);
+            font-size: 1.8rem;
+            margin: 0 14px;
+            transition: transform 0.3s;
+        }
+
+        .social a:hover {
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.95rem;
+            opacity: 0.7;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .lightbox:target {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 12px;
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.4);
+        }
+
+        .close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: white;
+            font-size: 3rem;
+            text-decoration: none;
+            opacity: 0.8;
+        }
+
+        .close:hover {
+            opacity: 1;
+        }
+
+        @media (max-width:768px) {
+            .hero-content h1 {
+                font-size: 3.2rem;
+            }
+
+            .hero-content p {
+                font-size: 1.3rem;
+            }
+
+            .section-title {
+                font-size: 2.4rem;
+            }
+
+            .gallery-grid {
+                column-count: 2;
+            }
+        }
+
+        #hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.2)),
+                url("istockphoto-1073455468-612x612.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .social a:hover {
+            color: white;
+            transform: translateY(-5px) scale(1.15);
+        }
+
+        .footer-location iframe {
+            border-radius: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-location iframe {
+                height: 250px;
+                /* smaller on mobile */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav id="navbar">
+        <div class="nav-content container">
+            <a href="#" class="logo">RK Pahadi Kitchen</a>
+            <div class="nav-links" id="navLinks">
+                <a href="#hero" class="active">Home</a>
+                <a href="#menu">Menu</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#about">About</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <h1>Experience the Taste of Pahadi Royalty</h1>
+                <p>Authentic North Indian & Pahadi Flavors. Warm Ambience.</p>
+                <div>
+                    <a href="#menu" class="btn btn-primary">View Menu</a>
+                    <a href="tel:+919961878504" class="btn btn-outline">Call Now</a>
+                    <a href="https://wa.me/919961878504?text=Hello%20RK%20Pahadi%20Kitchen"
+                        class="btn btn-whatsapp">WhatsApp Order</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-down"></div>
+    </section>
+    <!-- Menu Photo Section  -->
+    <section id="menu" class="container">
+        <h2 class="section-title">Our Special Menu</h2>
+        <div class="menu-grid">
+            <a href="#img1" class="menu-card">
+                <img src="1.jpg" alt="Paneer Tikka">
+            </a>
+            <a href="#img2" class="menu-card">
+                <img src="2.jpg" alt="Pahadi Chicken Curry">
+            </a>
+            <a href="#img3" class="menu-card">
+                <img src="3.jpg" alt="Chicken Biryani">
+            </a>
+            <a href="#img4" class="menu-card">
+                <img src="4.jpg" alt="North Indian Thali">
+            </a>
+            <a href="#img5" class="menu-card">
+                <img src="5.jpg" alt="North Indian Thali">
+            </a>
+            <a href="#img6" class="menu-card">
+                <img src="6.jpg" alt="North Indian Thali">
+            </a>
+        </div>
+        <div style="text-align: center; margin-top: 50px;">
+            <h3 style="color: var(--gold); margin-bottom: 25px;">Order Online</h3>
+            <a href="https://www.zomato.com/trivandrum/r-k-pahadi-kitchen-kumarapuram/order" target="_blank" class="btn"
+                style="background: #E23744; color: white; border: none; margin: 0 15px; padding: 14px 40px; font-size: 1.1rem;">
+                <i class="fa-solid fa-utensils" style="margin-right: 10px;"></i> Order on Zomato
+            </a>
+            <a href="https://www.swiggy.com/city/thiruvananthapuram/r-k-pahadi-kitchen-medical-college-rest1157447?utm_source=GooglePlaceOrder&utm_campaign=GoogleMap&is_retargeting=true&media_source=GooglePlaceOrder"
+                target="_blank" class="btn"
+                style="background: #FC8019; color: white; border: none; margin: 0 15px; padding: 14px 40px; font-size: 1.1rem;">
+                <i class="fa-solid fa-motorcycle" style="margin-right: 10px;"></i> Order on Swiggy
+            </a>
+        </div>
+    </section>
+    <!-- Restraunt images -->
+    <section id="gallery" style="background:#0a0a0a;">
+        <div class="container">
+            <h2 class="section-title">RK Pahadi Kitchen</h2>
+            <div class="gallery-grid">
+                <img src="unnamed (2).webp" alt="Thali Platter">
+                <img src="cf38ebf36aa6dc866fb51642379dcc11.jpg" alt="Restaurant Interior">
+                <img src="pahari-cuisine-2.jpg" alt="Dining Area">
+                <img src="2026-02-09.webp" alt="Restraunt">
+                <img src="hello.webp" alt="Chef Cooking">
+            </div>
+        </div>
+    </section>
+
+    <section id="whyus" class="container">
+        <h2 class="section-title">Why Choose Us</h2>
+        <div class="features">
+            <div class="feature"><i class="fas fa-medal"></i>
+                <h3>Fresh & Authentic Ingredients</h3>
+            </div>
+            <div class="feature"><i class="fas fa-leaf"></i>
+                <h3>North Indian & Pahadi Specialties</h3>
+            </div>
+            <div class="feature"><i class="fas fa-shield-alt"></i>
+                <h3>Hygienic Preparation</h3>
+            </div>
+            <div class="feature"><i class="fas fa-star"></i>
+                <h3>Warm & Cozy Ambience</h3>
+            </div>
+            <div class="feature"><i class="fas fa-clock"></i>
+                <h3>Fast & Friendly Service</h3>
+            </div>
+            <div class="feature"><i class="fas fa-utensils"></i>
+                <h3>Variety of Veg & Non-Veg</h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" style="background:#111;">
+        <div class="container">
+            <h2 class="section-title">Our Story</h2>
+            <div class="about-grid">
+                <div class="about-img">
+                    <img src="Gemini_Generated_Image_ayl85bayl85bayl8.png" alt="Our Restaurant">
+                </div>
+                <div>
+                    <p style="text-align: center;">RK Pahadi Kitchen brings the authentic taste of North Indian and
+                        Pahadi cuisine to
+                        Thiruvananthapuram. Our chefs blend traditional recipes with fresh ingredients to deliver
+                        flavorful dishes in a welcoming atmosphere. We prioritize taste, hygiene, and complete customer
+                        satisfaction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+
+                    <div class="footer-location">
+                        <h4>Visit Us</h4>
+                        <p><strong>Pulayankar kotta mukkh junction PO, Ulloor - Akkulam Rd, near IDFC BANK, Prasanth
+                                Nagar, Pulayanarkotta, Thiruvananthapuram, Kerala 695011</strong></p>
+                        <p>Opening Hours: 9:00 AM – 11:00 PM</p>
+                        <div
+                            style="margin-top: 25px; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 25px rgba(212, 175, 55, 0.15);">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3945.7596261574326!2d76.91024937397312!3d8.522702796710789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b05bd0064049f7d%3A0xa915bb08cec3d8a0!2sRK%20Pahadi%20Kitchen!5e0!3m2!1sen!2sin!4v1772693710576!5m2!1sen!2sin"
+                                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+
+                    <div class="footer-contact">
+                        <h4>Get in Touch</h4>
+                        <a href="tel:+919961878504" class="contact-btn call">📞 Call Now</a>
+                        <a href="https://wa.me/919961878504?text=Hello%20RK%20Pahadi%20Kitchen"
+                            class="contact-btn whatsapp">💬 WhatsApp</a>
+                    </div>
+
+                    <div class="social" style="text-align:center;">
+                        <h4>Follow Us</h4>
+                        <div style="margin-top:20px;">
+                            <a href="https://www.instagram.com/rkpahadi2025/?hl=en" target="_blank"
+                                title="Instagram">instagram</a>
+                            <a href="https://www.facebook.com/rameshwari.rameshwari.9693" target="_blank"
+                                title="Instagram">facebook
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="copyright">
+                    © 2026 RK Pahadi Kitchen
+                </div>
+            </div>
+    </footer>
+
+    <div id="img1" class="lightbox"><a href="#" class="close">×</a><img src="1.jpg" alt="Paneer Tikka"></div>
+    <div id="img2" class="lightbox"><a href="#" class="close">×</a><img src="2.jpg" alt="Pahadi Chicken Curry"></div>
+    <div id="img3" class="lightbox"><a href="#" class="close">×</a><img src="3.jpg" alt="Chicken Biryani"></div>
+    <div id="img4" class="lightbox"><a href="#" class="close">×</a><img src="4.jpg" alt="North Indian Thali">
+    </div>
+    <div id="img5" class="lightbox"><a href="#" class="close">×</a><img src="5.jpg" alt="North Indian Thali">
+    </div>
+    <div id="img6" class="lightbox"><a href="#" class="close">×</a><img src="6.jpg" alt="North Indian Thali">
+    </div>
+
+
+    <script>
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 100);
+        });
+
+        const ham = document.getElementById('hamburger');
+        const links = document.getElementById('navLinks');
+        ham.addEventListener('click', () => {
+            ham.classList.toggle('active');
+            links.classList.toggle('active');
+        });
+    </script>
+
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+
+</html>
